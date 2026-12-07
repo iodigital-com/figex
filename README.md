@@ -237,6 +237,9 @@ See the example config in the `samples` directory.
         cause a directory to be created.
     - `useAndroidRasterScales`: A shorthand to create `mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`
       exports of raster graphics. Ignored if `rasterScales` is defined
+    - `useAbsoluteBounds`: If `true`, components are exported at the full size of their frame, including empty
+      space around the artwork, instead of being cropped to the artwork. Defaults to `false`. Use it to get the same
+      bounds for vector (`pdf`, `svg`) and raster exports of a component that has padding inside its frame
     - `companionFileName`: The name of the generated companion file. A `/` will
       cause a directory to be created. If this is set `companionFileTemplatePath` is required
     - `companionFileTemplatePath`: The path to the Jinja2 template. See `samples/Contents.json.figex` for an example and see below for more details. If `companionFileName` or `useXcodeAssetCompanionFile` are not set, this value is ignored

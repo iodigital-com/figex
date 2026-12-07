@@ -138,6 +138,7 @@ private suspend fun downloadImages(
         ids = componentExports.map { it.first.component.id },
         format = export.format,
         scale = scale.scale,
+        useAbsoluteBounds = export.useAbsoluteBounds,
         out = { id, download ->
             val (_, outFile) = requireNotNull(componentExports.first { (exportSet, _) -> exportSet.component.id == id }) { "No export set for id $id found" }
             outFile.outputStream().use {
