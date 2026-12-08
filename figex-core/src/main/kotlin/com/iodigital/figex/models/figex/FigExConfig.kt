@@ -39,6 +39,7 @@ data class FigExConfig(
             val format: FigExIconFormat,
             val rasterScales: List<Scale>? = null,
             val useAndroidRasterScales: Boolean = false,
+            val useAbsoluteBounds: Boolean = false,
             val useXcodeAssetCompanionFile: Boolean = false,
             val companionFileName: String? = null,
             val companionFileTemplatePath: String? = null,

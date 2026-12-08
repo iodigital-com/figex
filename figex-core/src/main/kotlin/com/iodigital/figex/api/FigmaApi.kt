@@ -265,6 +265,7 @@ class FigmaApi(
         ids: List<String>,
         scale: Float,
         format: FigExIconFormat,
+        useAbsoluteBounds: Boolean,
         out: suspend (String, suspend (OutputStream) -> Unit) -> Unit
     ) {
         withContext(Dispatchers.IO) {
@@ -285,6 +286,9 @@ class FigmaApi(
                                     Pdf -> "pdf"
                                 }
                             )
+                            if (useAbsoluteBounds) {
+                                parameter("use_absolute_bounds", true)
+                            }
                         }.body<FigmaImageExport>()
                     }
                 }

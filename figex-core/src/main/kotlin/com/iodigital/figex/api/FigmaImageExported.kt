@@ -8,6 +8,7 @@ interface FigmaImageExporter {
         ids: List<String>,
         scale: Float,
         format: FigExIconFormat,
+        useAbsoluteBounds: Boolean = false,
         out: suspend (String, suspend (OutputStream) -> Unit) -> Unit
     )
 }
